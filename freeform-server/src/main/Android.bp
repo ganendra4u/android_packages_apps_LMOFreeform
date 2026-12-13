@@ -19,14 +19,28 @@ filegroup {
     srcs: [
         "java/com/android/server/display/LMOFreeformDisplayAdapter.java",
     ],
+    path: "java",
+    visibility: ["//frameworks/base/services/core"],
+}
+
+filegroup {
+    name: "lmofreeform-server-sources",
+    srcs: [
+        "java/com/libremobileos/**/*.java",
+        "java/com/libremobileos/**/*.kt",
+    ],
+    path: "java",
     visibility: ["//frameworks/base/services/core"],
 }
 
 java_library_static {
     name: "lmofreeform-server",
-    libs: ["services.core"],
-    srcs: [
-        "java/com/libremobileos/**/*.java",
-        "java/com/libremobileos/**/*.kt",
-    ]
+    srcs: [":lmofreeform-server-sources"],
+    platform_apis: true,
+    libs: [
+        "kotlin-annotations",
+    ],
+    static_libs: [
+        "kotlin-stdlib",
+    ],
 }
